@@ -1,5 +1,8 @@
 'use strict';
-const OWNER='optimatrix0',REPO='AutoMorpheBuilder',API='https://api.github.com';\n// GitHub Actions Secrets use libsodium sealed boxes (not RSA). Load the audited browser wrapper on demand.\nlet sodiumReady=null;\nasync function sodiumLib(){if(!sodiumReady)sodiumReady=import('https://cdn.jsdelivr.net/npm/libsodium-wrappers-sumo@0.7.15/+esm').then(async m=>{const s=m.default||m;await s.ready;return s});return sodiumReady}
+const OWNER='optimatrix0',REPO='AutoMorpheBuilder',API='https://api.github.com';
+// GitHub Actions Secrets use libsodium sealed boxes (not RSA). Load the audited browser wrapper on demand.
+let sodiumReady=null;
+async function sodiumLib(){if(!sodiumReady)sodiumReady=import('https://cdn.jsdelivr.net/npm/libsodium-wrappers-sumo@0.7.15/+esm').then(async m=>{const s=m.default||m;await s.ready;return s});return sodiumReady}
 let token='',config=null,patches=null;
 const $=id=>document.getElementById(id);
 const say=(id,msg)=>{$(id).textContent=msg};
