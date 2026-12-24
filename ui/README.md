@@ -13,7 +13,6 @@ Esta é uma interface estática, hospedada pelo GitHub Pages na pasta `ui/`. Ela
 
 Crie um Fine-grained Personal Access Token limitado a este repositório, com:
 - Contents: Read and write
-- Actions: Read and write
 - Actions: Read and write (para gravar os segredos e iniciar workflows)
 
 O token é mantido apenas na memória da página e descartado ao desconectar ou fechar/atualizar a página. Não o salve no navegador nem o compartilhe.
