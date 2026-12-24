@@ -1,119 +1,25 @@
 'use strict';
 (() => {
-  const translations = {
-    "subtitle":"Configuration and build dashboard — accessible interface",
-    "languageLabel":"Interface language",
-    "navLabel":"Dashboard sections",
-    "connectionTitle":"GitHub connection",
-    "connectionHelp":"Enter a fine-grained personal access token with Contents, Actions and Secrets permissions for this repository. The token stays only in this page's memory and is not saved.",
-    "tokenLabel":"GitHub token","connect":"Connect","disconnect":"Disconnect","disconnected":"Disconnected.",
-    "appsTitle":"Applications","appsHelp":"Expand each application to edit its sources and options. Changes are sent to the repository only when you save.",
-    "loadFiles":"Load repository files","addApp":"Add application","connectAndLoad":"Connect and load the files.",
-    "patchesTitle":"Patches","patchesHelp":"Patches are grouped by repository and application. Each checkbox indicates whether a patch is enabled.",
-    "refreshPatches":"Refresh patches from configured repositories","savePatches":"Save patches.json",
-    "settingsTitle":"General settings","advancedJson":"Advanced JSON configuration","jsonHelp":"Full config.json editor. Preserve fields you do not recognize.",
-    "jsonLabel":"config.json content","applyJson":"Apply JSON to form","saveConfig":"Save config.json",
-    "signingTitle":"Android signing","signingHelp":"Select your PKCS12 or JKS keystore file. The browser encodes it and sends it encrypted directly to GitHub Actions Secrets using GitHub's public key. The file and passwords are not stored in the repository.",
-    "keystoreLabel":"Keystore file","keystorePassword":"Keystore password","keyAlias":"Key alias (optional)","keyPassword":"Key password (if different; optional)",
-    "saveSigning":"Send encrypted signing credentials","security":"Security:","securityText":"never paste keystore contents into text fields, issues or commits. Keep an offline backup.",
-    "buildTitle":"Build","buildHelp":"Runs the project's existing workflow. The build uses the signing secrets configured in GitHub.",
-    "buildAppsLabel":"Applications (comma-separated names; empty means all)","forceBuild":"Force rebuild even if a current version already exists",
-    "runBuild":"Start build","actionsLink":"Follow runs in GitHub Actions",
-    "footer":"AutoMorpheBuilder • Static interface, no custom server. Source code is in this folder.",
-    "Pular para o conteúdo principal":"Skip to main content",
-    "Configurações":"Settings","Assinatura":"Signing",
-    "Carregando config.json e patches.json…":"Loading config.json and patches.json…",
-    "Arquivos carregados do branch main.":"Files loaded from the main branch.",
-    "Arquitetura preferida":"Preferred architecture","Detalhes das notificações Telegram":"Telegram notification details",
-    "Atualizar URLs automaticamente":"Automatically update URLs","Respeitar adesões padrão dos patches":"Respect default patch opt-ins",
-    "Nome exibido":"Display name","Identificador da compilação":"Build identifier","Repositório de patches":"Patch repository",
-    "Canal/branch":"Channel/branch","Caminho APKMirror":"APKMirror path","Fixar versão APK":"Pin APK version",
-    "Fixar versão dos patches":"Pin patch version","SDK mínimo":"Minimum SDK",
-    "Opções avançadas deste aplicativo":"Advanced options for this application","Opções de patches em JSON":"Patch options in JSON",
-    "Ativar todos":"Enable all","Desativar todos":"Disable all",
-    "Todos os patches deste aplicativo foram ativados.":"All patches for this application have been enabled.",
-    "Todos os patches deste aplicativo foram desativados.":"All patches for this application have been disabled.",
-    "Aplicativos (nomes separados por vírgula; vazio significa todos)":"Applications (comma-separated names; empty means all)",
-    "Forçar recompilação mesmo que já exista uma versão atual":"Force rebuild even if a current version already exists",
-    "Use os identificadores definidos na configuração. Deixe vazio para compilar todos.":"Use the identifiers defined in the configuration. Leave empty to build all.",
-    "nunca cole o conteúdo do keystore em campos de texto, issues ou commits. Guarde uma cópia de segurança offline.":"never paste keystore contents into text fields, issues or commits. Keep an offline backup.",
-    "Conecte-se ao GitHub primeiro.":"Connect to GitHub first.",
-    "Conectado como ":"Connected as ",
-    "Erro ao carregar:":"Load error:",
-    "Não foi possível salvar config.json:":"Could not save config.json:",
-    "Erro ao salvar patches:":"Error saving patches:",
-    "Falha ao solicitar atualização:":"Could not request update:",
-    "Não foi possível iniciar:":"Could not start:",
-    "Falha no envio:":"Upload failed:",
-    "Remover aplicativo ":"Remove application ",
-    "Falha na conexão:":"Connection failed:",
-    "Desconectado. Token descartado da memória.":"Disconnected. Token discarded from memory.",
-    "Opções avançadas atualizadas localmente.":"Advanced options updated locally.",
-    "JSON inválido:":"Invalid JSON:",
-    "Todos os patches deste aplicativo foram ativados.":"All patches for this application have been enabled.",
-    "Todos os patches deste aplicativo foram desativados.":"All patches for this application have been disabled.",
-    "config.json salvo no branch main. O workflow de sincronização atualizará patches.json.":"config.json saved to the main branch. The sync workflow will update patches.json.",
-    "patches.json salvo no branch main.":"patches.json saved to the main branch.",
-    "Preparando criptografia e envio…":"Preparing encryption and upload…",
-    "Segredos enviados ao GitHub Actions. O GitHub não permite consultar os valores depois de salvos.":"Secrets sent to GitHub Actions. GitHub does not allow viewing their values after saving.",
-    "Compilação solicitada com sucesso. Abra o histórico do GitHub Actions para acompanhar.":"Build successfully requested. Open GitHub Actions history to follow it."
-  };
-  const originals = new WeakMap();
-  const lastRendered = new WeakMap();
-  let activeLanguage = 'pt-BR';
-  let translating = false;
-  function translateTree(root) {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-    translating = true;
-    for (const node of nodes) {
-      if (!originals.has(node) || (lastRendered.has(node) && node.data !== lastRendered.get(node))) {
-        originals.set(node, node.data);
-      }
-      const original = originals.get(node);
-      const key = original.trim();
-      const output = activeLanguage === 'en' && translations[key] ? translations[key] : original;
-      if (node.data !== output) node.data = output;
-      lastRendered.set(node, output);
-    }
-    for (const el of root.querySelectorAll ? root.querySelectorAll('[data-i18n-aria]') : []) {
-      const key = el.getAttribute('data-i18n-aria');
-      if (key === 'navLabel') {
-        const label = activeLanguage === 'en' ? translations.navLabel : 'Seções do painel';
-        if (el.getAttribute('aria-label') !== label) el.setAttribute('aria-label', label);
-      }
-    }
-    translating = false;
-  }
-  function setLanguage(language) {
-    activeLanguage = language === 'en' ? 'en' : 'pt-BR';
-    document.documentElement.lang = activeLanguage;
-    translateTree(document.body);
-    const selector = document.getElementById('language');
-    if (selector && selector.value !== activeLanguage) selector.value = activeLanguage;
-    try { localStorage.setItem('automorphebuilder-language', activeLanguage); } catch (_) {}
-  }
-  document.addEventListener('DOMContentLoaded', () => {
-    const selector = document.getElementById('language');
-    let saved = 'pt-BR';
-    try { saved = localStorage.getItem('automorphebuilder-language') || 'pt-BR'; } catch (_) {}
-    if (selector) {
-      selector.value = saved === 'en' ? 'en' : 'pt-BR';
-      selector.addEventListener('change', () => setLanguage(selector.value));
-    }
-    setLanguage(saved);
-    const observer = new MutationObserver(records => {
-      if (translating || activeLanguage === 'pt-BR') return;
-      for (const record of records) {
-        if (record.type === 'characterData') {
-          const node = record.target;
-          if (lastRendered.has(node) && node.data !== lastRendered.get(node)) originals.set(node, node.data);
-        }
-      }
-      translateTree(document.body);
-    });
-    observer.observe(document.body, {subtree:true,childList:true,characterData:true});
-  });
-  window.setInterfaceLanguage = setLanguage;
+const en = {
+skip:"Skip to main content",gateIntro:"Personal area. Enter the password to open the dashboard.",gatePassword:"Access password",gateEnter:"Enter",gateWarning:"This screen discourages casual access but does not protect published files: the password can be verified in the site's public code.",
+subtitle:"Personal dashboard to configure and build Android apps.",languageLabel:"Language",installApp:"Install app",navLabel:"Main navigation",navHome:"Home",navConfig:"Configuration",navSigning:"Signing",navBuild:"Build",navAbout:"About",homeEyebrow:"CONTROL PANEL",homeTitle:"Home",homeIntro:"Manage settings, select patches and follow builds in one place.",goConfig:"Open configuration",goBuild:"Go to build",connectionTitle:"GitHub connection",connectionHelp:"Use a fine-grained personal access token with Contents, Actions and Secrets permissions for this repository. The token stays only in this page's memory.",tokenLabel:"GitHub personal access token",connect:"Connect",disconnect:"Disconnect",loadFiles:"Load repository files",disconnected:"Disconnected.",
+configEyebrow:"PREFERENCES AND PATCHES",configIntro:"Load the repository files before editing. Changes are sent only when you save.",appsTitle:"Applications",appsHelp:"Edit each application's sources and options. Advanced fields preserve project-specific options.",addApp:"Add application",connectAndLoad:"Connect and load the files.",patchesTitle:"Patches",patchesHelp:"Patches are grouped by repository and application. Each checkbox indicates whether a patch is enabled.",refreshPatches:"Refresh patches",savePatches:"Save patches",loadFirst:"Load the files to view patches.",generalTitle:"General settings",advancedJson:"Advanced JSON editor",jsonHelp:"Use this editor only when you need to change fields that are not available in the simple controls.",jsonLabel:"config.json content",applyJson:"Apply JSON to form",saveConfig:"Save configuration",
+signingEyebrow:"ANDROID CREDENTIALS",signingHelp:"Send a PKCS12 or JKS keystore directly to GitHub Actions secrets. The browser encrypts values with GitHub's public key.",signingWarning:"Do this only on a trusted device. Never send your keystore to issues, commits or third-party services.",keystoreLabel:"Keystore file",keystorePassword:"Keystore password",keyAlias:"Key alias (optional)",keyPassword:"Key password, if different (optional)",saveSigning:"Send encrypted credentials",
+buildEyebrow:"GITHUB ACTIONS",buildHelp:"Start the project's existing workflow. Follow the result in GitHub Actions history.",buildAppsLabel:"Applications (comma-separated identifiers; empty means all)",buildAppsHelp:"Use identifiers defined in the configuration. Leave empty to build all.",forceBuild:"Force build even if a current version already exists",runBuild:"Start build",actionsLink:"Open GitHub Actions run history",
+aboutIntro:"A personal interface for controlling the AutoMorpheBuilder build automation.",aboutAccessTitle:"Accessibility",aboutAccess1:"Semantic structure, hierarchical headings and a skip-to-content link.",aboutAccess2:"Labeled fields, visible focus and large touch targets.",aboutAccess3:"Status messages announced through live regions without excessive updates.",aboutAccess4:"Keyboard navigation, reduced-motion support and responsive layout.",aboutPwaTitle:"Installable app",aboutPwaText:"Install this site from a compatible browser. The basic interface can open offline; GitHub operations require a connection.",aboutSecurityTitle:"Privacy and security",aboutSecurityText:"The token is kept only in page memory. Offline cache does not store credentials or API responses. The entry password is only a visual barrier, not secure authentication.",sourceLink:"View source code on GitHub",footer:"AutoMorpheBuilder · Personal interface hosted on GitHub Pages.",
+addAppTitle:"Add application",newAppId:"Android package identifier",newAppHelp:"Example: com.example.app. The identifier must be unique.",cancel:"Cancel",
+preferredArch:"Preferred architecture",telegramDetails:"Telegram notification details",autoUrls:"Automatically update download URLs",honorOptIns:"Respect default patch opt-ins",displayName:"Display name",buildIdentifier:"Build identifier",patchRepository:"Patch repository",branch:"Branch",apkMirrorPath:"APKMirror path",pinApk:"Pin APK version",pinPatches:"Pin patches version",minSdk:"Minimum SDK",advancedOptions:"Advanced options for this application",patchOptionsJson:"Patch options in JSON",enableAll:"Enable all",disableAll:"Disable all",removeApp:"Remove application",confirmRemove:"Remove this application from the configuration?",repoLabel:"Repository",appsCount:"applications",patchesCount:"patches",advancedUpdated:"Advanced options updated locally.",
+connectFirst:"Connect to GitHub first.",loadingFiles:"Loading config.json and patches.json…",filesLoaded:"Files loaded from the main branch.",connectedAs:"Connected as",connectionFailed:"Connection failed",loadError:"Could not load files",configSaved:"config.json saved to the main branch. The sync workflow will update patches.json.",configSaveError:"Could not save config.json",patchesSaved:"patches.json saved to the main branch.",patchesSaveError:"Could not save patches",refreshRequested:"Patch refresh requested. Follow the Actions page.",refreshError:"Could not request patch refresh",buildRequested:"Build successfully requested. Follow the GitHub Actions history.",buildError:"Could not start build",invalidJson:"Invalid JSON",missingConfig:"The patch_repos and cli fields are required.",optionsJsonInvalid:"Invalid advanced JSON",signingPreparing:"Preparing encryption and upload…",signingMissing:"Select a keystore file and enter its password.",signingSent:"Signing secrets sent to GitHub Actions. GitHub does not allow reading their values after saving.",signingError:"Could not upload signing secrets",patchesEnabled:"All patches for this application have been enabled.",patchesDisabled:"All patches for this application have been disabled.",appAdded:"Application added locally. Save the configuration to commit it.",appExists:"That package identifier already exists.",appRemoved:"Application removed locally. Save the configuration to commit it.",jsonApplied:"JSON applied to the form.",buildAll:"All applications",unknownError:"Unexpected error"
+};
+let language="pt-BR";
+function t(key){return language==="en"?(en[key]||key):key}
+function applyStatic(root=document){
+ root.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");el.textContent=t(k)});
+ root.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const k=el.getAttribute("data-i18n-placeholder");el.placeholder=t(k)});
+ root.querySelectorAll("[data-i18n-aria]").forEach(el=>{const k=el.getAttribute("data-i18n-aria");el.setAttribute("aria-label",t(k))});
+ document.documentElement.lang=language;
+}
+function setLanguage(next){language=next==="en"?"en":"pt-BR";try{localStorage.setItem("automorphebuilder-language",language)}catch(_){}const select=document.getElementById("language");if(select&&select.value!==language)select.value=language;applyStatic();document.dispatchEvent(new CustomEvent("automorphe:languagechange"))}
+document.addEventListener("DOMContentLoaded",()=>{let saved="pt-BR";try{saved=localStorage.getItem("automorphebuilder-language")||"pt-BR"}catch(_){}const select=document.getElementById("language");if(select){select.value=saved;select.addEventListener("change",()=>setLanguage(select.value))}setLanguage(saved)});
+window.t=t;window.setInterfaceLanguage=setLanguage;
 })();
