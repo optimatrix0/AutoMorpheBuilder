@@ -1,45 +1,78 @@
-# Painel acessível do AutoMorpheBuilder
+# AutoMorpheBuilder — painel web pessoal
 
-Esta é uma interface estática, hospedada pelo GitHub Pages na pasta `ui/`. Ela consome os arquivos `config.json` e `patches.json` do branch `main`, permite editá-los pela API do GitHub, solicita a sincronização de patches e dispara o workflow de compilação.
+Painel estático hospedado pelo GitHub Pages em:
 
-## Acessibilidade
+https://optimatrix0.github.io/AutoMorpheBuilder/
 
-- HTML semântico, títulos hierárquicos, regiões nomeadas e link para pular ao conteúdo.
-- Formulários com rótulos associados, botões com nomes explícitos e mensagens de estado com anúncios ao leitor de tela.
-- Controles nativos de formulário, detalhes recolhíveis e expansíveis, sem depender de gestos ou ícones.
-- Layout responsivo, foco visível, contraste e respeito à preferência por movimento reduzido.
+O web app permite consultar e editar `config.json` e `patches.json`, solicitar a sincronização de patches e iniciar o workflow de compilação do repositório.
 
-## Permissões do token
+## Navegação
 
-Crie um Fine-grained Personal Access Token limitado a este repositório, com:
-- Contents: Read and write
-- Actions: Read and write (para gravar os segredos e iniciar workflows)
+- **Início:** conexão com o GitHub e carregamento dos arquivos.
+- **Configuração:** aplicativos, patches, preferências gerais e editor JSON avançado.
+- **Assinatura:** envio criptografado do keystore e das senhas para GitHub Actions Secrets.
+- **Compilação:** seleção dos aplicativos e disparo do workflow.
+- **Sobre:** informações de acessibilidade, instalação e segurança.
 
-O token é mantido apenas na memória da página e descartado ao desconectar ou fechar/atualizar a página. Não o salve no navegador nem o compartilhe.
+## Primeiro acesso e conexão
 
-## Assinatura
+1. Abra o endereço do painel.
+2. A tela pessoal solicita a senha definida para esta instância. A senha atual é `2027`.
+3. Crie um Fine-grained Personal Access Token limitado a este repositório.
+4. Conceda Contents: Read and write, Actions: Read and write e Secrets: Read and write.
+5. Cole o token no campo da seção Início e selecione **Conectar**.
+6. Selecione **Carregar arquivos do repositório** antes de editar.
 
-O painel envia o arquivo selecionado e as senhas diretamente para os segredos do repositório (o job de compilação já usa o ambiente `signing` e consegue ler esses segredos). O valor é criptografado no navegador com a chave pública retornada pelo GitHub e o esquema sealed-box do libsodium antes do envio. O arquivo e as senhas não são enviados para commits, não ficam em `localStorage` e os campos são limpos após o envio.
+O token fica somente na memória JavaScript da página e é descartado ao desconectar ou fechar/atualizar a página. Não o armazene no navegador.
 
-O carregamento de libsodium é feito sob demanda por CDN. A primeira utilização da seção de assinatura exige conexão com a internet.
+## Como configurar
 
-Segredos esperados pelo workflow:
+- Em **Aplicativos**, expanda um item para editar os campos. As opções avançadas ficam dentro de cada aplicativo.
+- Em **Patches**, expanda o repositório e o aplicativo. Cada caixa de seleção tem um rótulo associado ao nome do patch. Use os comandos para ativar ou desativar todos.
+- Em **Configurações gerais**, ajuste arquitetura, notificações e opções globais.
+- O editor JSON avançado permite alterar campos que não aparecem nos controles simples.
+- Salve a configuração e os patches separadamente. As gravações são feitas diretamente no branch `main`.
+
+## Assinatura Android
+
+A seção Assinatura envia os segredos esperados pelo workflow:
+
 - `KEYSTORE_BASE64`
 - `KEYSTORE_PASSWORD`
 - `KEY_ALIAS` (opcional)
 - `KEY_PASSWORD` (opcional)
 
-O workflow de compilação já utiliza o ambiente `signing`. Se já existirem segredos de mesmo nome no ambiente, eles têm precedência sobre os segredos do repositório.
+O navegador usa libsodium sealed-box para cifrar os valores com a chave pública do GitHub antes do envio. A biblioteca é carregada sob demanda de uma CDN externa; por isso, a seção de assinatura depende da conexão e da confiança nessa dependência. Nunca use o painel em dispositivo compartilhado. Se preferir evitar essa dependência externa, cadastre os segredos diretamente nas configurações do GitHub Actions.
 
-## Publicação
+## Compilação
 
-O workflow `.github/workflows/ui-pages.yml` publica o conteúdo desta pasta no GitHub Pages. Se a primeira publicação não ativar Pages automaticamente, abra Settings → Pages e escolha GitHub Actions como origem. Endereço esperado:
+Na seção Compilação, informe os identificadores de aplicativos separados por vírgula. Deixe o campo vazio para compilar todos. A opção Forçar recompilação é encaminhada ao workflow. O painel apenas solicita a execução; o GitHub Actions realiza a compilação.
 
-https://optimatrix0.github.io/AutoMorpheBuilder/
+## Instalar como PWA
 
-## Limitações e segurança
+Em um navegador compatível, use o comando **Instalar aplicativo** quando ele aparecer, ou o comando de instalação/adicionar à tela inicial do próprio navegador. O painel inclui um manifesto e um service worker.
 
-- O painel opera no branch `main`; commits são feitos diretamente pela API do GitHub.
-- Não use o painel em dispositivo compartilhado. Desconecte ao terminar.
-- Um token com permissão de escrita é poderoso: qualquer script executado na mesma origem pode agir com as permissões desse token. Revise alterações no código antes de usar e mantenha o token com escopo mínimo.
-- O repositório é público. Nunca coloque keystores, senhas, tokens ou dados privados em arquivos do repositório.
+O cache offline guarda somente os arquivos estáticos da interface. Não guarda tokens, arquivos de assinatura, senhas nem respostas da API. Operações que acessam o GitHub precisam de internet. Se uma versão antiga continuar aparecendo após uma atualização, feche o PWA e abra novamente; o service worker atualiza o cache do shell.
+
+## Acessibilidade
+
+A interface foi construída com:
+- HTML semântico, landmarks e hierarquia de títulos;
+- link para pular diretamente ao conteúdo principal;
+- navegação por links com nomes claros;
+- labels explicitamente associados a todos os campos;
+- controles nativos, caixas de seleção com rótulos e áreas de toque de pelo menos 48 px;
+- foco visível e ordem de leitura linear;
+- mensagens de estado com `role="status"` e `aria-live="polite"`;
+- diálogos nativos com título e campos rotulados;
+- suporte a teclado, layout responsivo e preferência por movimento reduzido;
+- português do Brasil como idioma inicial e tradução para inglês.
+
+Essas práticas melhoram a compatibilidade, mas não substituem testes reais com TalkBack, Jieshuo e diferentes navegadores. A experiência precisa ser validada em uso real.
+
+## Senha e segurança: leia antes de usar
+
+A senha `2027` é somente uma barreira de conveniência no navegador. Como GitHub Pages publica arquivos estáticos, a verificação da senha pode ser inspecionada e contornada. Ela **não** protege o repositório, a URL, os arquivos, nem substitui autenticação no servidor. Não coloque dados privados no site.
+
+O repositório é público. Um token com permissão de escrita é poderoso. Scripts executados na mesma origem podem acessar o token enquanto estiver conectado. Revise o código antes de usar, mantenha o token com escopo mínimo e desconecte ao terminar.
+
