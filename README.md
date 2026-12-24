@@ -20,7 +20,9 @@ Forking for personal use is encouraged. To add or remove an app, edit `config.js
 
 ## Browser configuration UI
 
-**[Open your accessible AutoMorpheBuilder dashboard](https://optimatrix0.github.io/AutoMorpheBuilder/) — [original upstream UI](https://nxn94.github.io/AutoMorpheBuilder-UI/)** to load, edit and validate `config.json` and `patches.json` in your browser. Download the edited files and commit them to your fork; the UI does not automatically save changes back to GitHub or run builds. Signing secrets belong in GitHub Actions, not in the UI or either JSON file. See [SETUP.md](SETUP.md) for the full setup.
+**[Open the AutoMorpheBuilder personal dashboard](https://optimatrix0.github.io/AutoMorpheBuilder/)** — an accessible, multilingual web app for editing `config.json` and `patches.json`, managing signing secrets, and starting the existing GitHub Actions workflows. It is installable as a PWA on supported browsers. The dashboard writes directly to this repository's `main` branch, so review changes carefully before saving. See [`ui/README.md`](ui/README.md) for setup, accessibility, installation and security notes.
+
+The dashboard includes a simple access screen for personal convenience. It is not real authentication: GitHub Pages is static and the password check is visible in public client-side code. Never rely on it to protect repository contents or credentials.
 
 Patch sources can come from GitHub, [GitLab.com](docs/configuration.md#gitlab-patch-sources), or [Codeberg](docs/configuration.md#codeberg-patch-sources). To mix sources for one app, set [`additional_patch_repos`](docs/configuration.md#additional_patch_repos-optional). Each source has its own toggles, and the builder picks the newest APK version supported by all enabled patches.
 
