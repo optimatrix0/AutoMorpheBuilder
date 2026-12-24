@@ -38,7 +38,7 @@
     "Use os identificadores definidos na configuração. Deixe vazio para compilar todos.":"Use the identifiers defined in the configuration. Leave empty to build all.",
     "nunca cole o conteúdo do keystore em campos de texto, issues ou commits. Guarde uma cópia de segurança offline.":"never paste keystore contents into text fields, issues or commits. Keep an offline backup.",
     "Conecte-se ao GitHub primeiro.":"Connect to GitHub first.",
-    "Conectado como":"Connected as",
+    "Conectado como ":"Connected as ",
     "Erro ao carregar:":"Load error:",
     "Não foi possível salvar config.json:":"Could not save config.json:",
     "Erro ao salvar patches:":"Error saving patches:",
