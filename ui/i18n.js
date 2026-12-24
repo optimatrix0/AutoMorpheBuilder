@@ -19,7 +19,22 @@
     "buildTitle":"Build","buildHelp":"Runs the project's existing workflow. The build uses the signing secrets configured in GitHub.",
     "buildAppsLabel":"Applications (comma-separated names; empty means all)","forceBuild":"Force rebuild even if a current version already exists",
     "runBuild":"Start build","actionsLink":"Follow runs in GitHub Actions",
-    "footer":"AutoMorpheBuilder • Static interface, no custom server. Source code is in this folder."
+    "footer":"AutoMorpheBuilder • Static interface, no custom server. Source code is in this folder.",
+    "Pular para o conteúdo principal":"Skip to main content",
+    "Configurações":"Settings","Assinatura":"Signing",
+    "Carregando config.json e patches.json…":"Loading config.json and patches.json…",
+    "Arquivos carregados do branch main.":"Files loaded from the main branch.",
+    "Arquitetura preferida":"Preferred architecture","Detalhes das notificações Telegram":"Telegram notification details",
+    "Atualizar URLs automaticamente":"Automatically update URLs","Respeitar adesões padrão dos patches":"Respect default patch opt-ins",
+    "Nome exibido":"Display name","Identificador da compilação":"Build identifier","Repositório de patches":"Patch repository",
+    "Canal/branch":"Channel/branch","Caminho APKMirror":"APKMirror path","Fixar versão APK":"Pin APK version",
+    "Fixar versão dos patches":"Pin patch version","SDK mínimo":"Minimum SDK",
+    "Opções avançadas deste aplicativo":"Advanced options for this application","Opções de patches em JSON":"Patch options in JSON",
+    "Ativar todos":"Enable all","Desativar todos":"Disable all",
+    "Todos os patches deste aplicativo foram ativados.":"All patches for this application have been enabled.",
+    "Todos os patches deste aplicativo foram desativados.":"All patches for this application have been disabled.",
+    "Aplicativos (nomes separados por vírgula; vazio significa todos)":"Applications (comma-separated names; empty means all)",
+    "Forçar recompilação mesmo que já exista uma versão atual":"Force rebuild even if a current version already exists"
   };
   const originals = new WeakMap();
   const lastRendered = new WeakMap();
@@ -35,7 +50,7 @@
       if (!originals.has(node) || (lastRendered.has(node) && node.data !== lastRendered.get(node))) originals.set(node, node.data);
       const original = originals.get(node);
       const key = original.trim();
-      if (translations[key]) {
+      if (activeLanguage === 'en' && translations[key]) {
         const leading = original.match(/^\\s*/)?.[0] || '';
         const trailing = original.match(/\\s*$/)?.[0] || '';
         node.data = leading + translations[key] + trailing;
