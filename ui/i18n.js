@@ -34,7 +34,29 @@
     "Todos os patches deste aplicativo foram ativados.":"All patches for this application have been enabled.",
     "Todos os patches deste aplicativo foram desativados.":"All patches for this application have been disabled.",
     "Aplicativos (nomes separados por vírgula; vazio significa todos)":"Applications (comma-separated names; empty means all)",
-    "Forçar recompilação mesmo que já exista uma versão atual":"Force rebuild even if a current version already exists",\n    "Use os identificadores definidos na configuração. Deixe vazio para compilar todos.":"Use the identifiers defined in the configuration. Leave empty to build all.",\n    "nunca cole o conteúdo do keystore em campos de texto, issues ou commits. Guarde uma cópia de segurança offline.":"never paste keystore contents into text fields, issues or commits. Keep an offline backup.",\n    "Conecte-se ao GitHub primeiro.":"Connect to GitHub first.",\n    "Conectado como":"Connected as",\n    "Erro ao carregar:":"Load error:",\n    "Não foi possível salvar config.json:":"Could not save config.json:",\n    "Erro ao salvar patches:":"Error saving patches:",\n    "Falha ao solicitar atualização:":"Could not request update:",\n    "Não foi possível iniciar:":"Could not start:",\n    "Falha no envio:":"Upload failed:",\n    "Remover aplicativo ":"Remove application ",\n    "Falha na conexão:":"Connection failed:",\n    "Desconectado. Token descartado da memória.":"Disconnected. Token discarded from memory.",\n    "Opções avançadas atualizadas localmente.":"Advanced options updated locally.",\n    "JSON inválido:":"Invalid JSON:",\n    "Todos os patches deste aplicativo foram ativados.":"All patches for this application have been enabled.",\n    "Todos os patches deste aplicativo foram desativados.":"All patches for this application have been disabled.",\n    "config.json salvo no branch main. O workflow de sincronização atualizará patches.json.":"config.json saved to the main branch. The sync workflow will update patches.json.",\n    "patches.json salvo no branch main.":"patches.json saved to the main branch.",\n    "Preparando criptografia e envio…":"Preparing encryption and upload…",\n    "Segredos enviados ao GitHub Actions. O GitHub não permite consultar os valores depois de salvos.":"Secrets sent to GitHub Actions. GitHub does not allow viewing their values after saving.",\n    "Compilação solicitada com sucesso. Abra o histórico do GitHub Actions para acompanhar.":"Build successfully requested. Open GitHub Actions history to follow it."
+    "Forçar recompilação mesmo que já exista uma versão atual":"Force rebuild even if a current version already exists",
+    "Use os identificadores definidos na configuração. Deixe vazio para compilar todos.":"Use the identifiers defined in the configuration. Leave empty to build all.",
+    "nunca cole o conteúdo do keystore em campos de texto, issues ou commits. Guarde uma cópia de segurança offline.":"never paste keystore contents into text fields, issues or commits. Keep an offline backup.",
+    "Conecte-se ao GitHub primeiro.":"Connect to GitHub first.",
+    "Conectado como":"Connected as",
+    "Erro ao carregar:":"Load error:",
+    "Não foi possível salvar config.json:":"Could not save config.json:",
+    "Erro ao salvar patches:":"Error saving patches:",
+    "Falha ao solicitar atualização:":"Could not request update:",
+    "Não foi possível iniciar:":"Could not start:",
+    "Falha no envio:":"Upload failed:",
+    "Remover aplicativo ":"Remove application ",
+    "Falha na conexão:":"Connection failed:",
+    "Desconectado. Token descartado da memória.":"Disconnected. Token discarded from memory.",
+    "Opções avançadas atualizadas localmente.":"Advanced options updated locally.",
+    "JSON inválido:":"Invalid JSON:",
+    "Todos os patches deste aplicativo foram ativados.":"All patches for this application have been enabled.",
+    "Todos os patches deste aplicativo foram desativados.":"All patches for this application have been disabled.",
+    "config.json salvo no branch main. O workflow de sincronização atualizará patches.json.":"config.json saved to the main branch. The sync workflow will update patches.json.",
+    "patches.json salvo no branch main.":"patches.json saved to the main branch.",
+    "Preparando criptografia e envio…":"Preparing encryption and upload…",
+    "Segredos enviados ao GitHub Actions. O GitHub não permite consultar os valores depois de salvos.":"Secrets sent to GitHub Actions. GitHub does not allow viewing their values after saving.",
+    "Compilação solicitada com sucesso. Abra o histórico do GitHub Actions para acompanhar.":"Build successfully requested. Open GitHub Actions history to follow it."
   };
   const originals = new WeakMap();
   const lastRendered = new WeakMap();
