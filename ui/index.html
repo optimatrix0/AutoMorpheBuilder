@@ -4,34 +4,35 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><title>AutoMorpheBuilder — Painel acessível</title>
 <link rel="stylesheet" href="style.css">
+<script src="i18n.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo principal</a>
-<header><h1>AutoMorpheBuilder</h1><p>Painel de configuração e compilação — interface acessível</p></header>
-<main id="main">
+<header><h1>AutoMorpheBuilder</h1><p data-i18n="subtitle">Painel de configuração e compilação — interface acessível</p><div class="language-picker"><label for="language" data-i18n="languageLabel">Idioma da interface</label><select id="language" name="language" autocomplete="off"><option value="pt-BR">Português (Brasil)</option><option value="en">English</option></select></div></header>
+<main id="main" tabindex="-1">
 <section aria-labelledby="connection-title" class="panel">
-<h2 id="connection-title">Conexão com o GitHub</h2>
-<p>Informe um token pessoal de acesso fino com permissões Contents, Actions e Secrets para este repositório. O token fica somente na memória desta página e não é salvo.</p>
-<label for="token">Token do GitHub</label><input id="token" type="password" autocomplete="off" spellcheck="false">
-<div class="actions"><button id="connect">Conectar</button><button id="disconnect" class="secondary">Desconectar</button></div>
-<p id="connection-status" role="status" aria-live="polite">Desconectado.</p>
+<h2 id="connection-title" data-i18n="connectionTitle">Conexão com o GitHub</h2>
+<p data-i18n="connectionHelp">Informe um token pessoal de acesso fino com permissões Contents, Actions e Secrets para este repositório. O token fica somente na memória desta página e não é salvo.</p>
+<label for="token" data-i18n="tokenLabel">Token do GitHub</label><input id="token" type="password" autocomplete="off" spellcheck="false">
+<div class="actions"><button id="connect" data-i18n="connect">Conectar</button><button id="disconnect" class="secondary" data-i18n="disconnect">Desconectar</button></div>
+<p id="connection-status" role="status" aria-live="polite" aria-atomic="true" data-i18n="disconnected">Desconectado.</p>
 </section>
-<nav aria-label="Seções do painel" class="panel nav"><a href="#apps">Aplicativos</a><a href="#patches">Patches</a><a href="#settings">Configurações</a><a href="#signing">Assinatura</a><a href="#build">Compilação</a></nav>
-<section id="apps" class="panel"><h2>Aplicativos</h2><p>Expanda cada aplicativo para editar suas fontes e opções. As alterações só vão ao repositório quando você salvar.</p><div class="actions"><button id="load">Carregar arquivos do repositório</button><button id="add-app" class="secondary">Adicionar aplicativo</button></div><div id="apps-list" aria-live="polite"><p>Conecte-se e carregue os arquivos.</p></div></section>
-<section id="patches" class="panel"><h2>Patches</h2><p>Os patches são agrupados por repositório e aplicativo. Cada caixa indica se o patch está habilitado.</p><div class="actions"><button id="refresh-patches" class="secondary">Atualizar patches dos repositórios configurados</button><button id="save-patches">Salvar patches.json</button></div><div id="patches-list"></div></section>
-<section id="settings" class="panel"><h2>Configurações gerais</h2><div id="general-settings"></div><details><summary>Configuração JSON avançada</summary><p>Editor completo do config.json. Preserve os campos que não conhece.</p><label for="config-json">Conteúdo de config.json</label><textarea id="config-json" rows="18" spellcheck="false"></textarea><button id="apply-json" class="secondary">Aplicar JSON ao formulário</button></details><div class="actions"><button id="save-config">Salvar config.json</button></div></section>
-<section id="signing" class="panel"><h2>Assinatura Android</h2><p>Selecione seu arquivo keystore PKCS12 ou JKS. O navegador o codifica e o envia criptografado diretamente para os GitHub Actions Secrets usando a chave pública do GitHub. O arquivo e as senhas não são gravados no repositório.</p><label for="keystore">Arquivo keystore</label><input id="keystore" type="file">
-<label for="keystore-password">Senha do keystore</label><input id="keystore-password" type="password" autocomplete="new-password">
-<label for="key-alias">Alias da chave (opcional)</label><input id="key-alias" autocomplete="off">
-<label for="key-password">Senha da chave (se diferente; opcional)</label><input id="key-password" type="password" autocomplete="new-password">
-<button id="save-signing">Enviar credenciais de assinatura com criptografia</button><p id="signing-status" role="status" aria-live="polite"></p>
-<p><strong>Segurança:</strong> nunca cole o conteúdo do keystore em campos de texto, issues ou commits. Guarde uma cópia de segurança offline.</p></section>
-<section id="build" class="panel"><h2>Compilação</h2><p>Executa o workflow existente do projeto. A compilação utiliza os segredos de assinatura configurados no GitHub.</p>
-<label for="build-apps">Aplicativos (nomes separados por vírgula; vazio significa todos)</label><input id="build-apps" placeholder="youtube, ytmusic">
+<nav aria-label="Seções do painel" data-i18n-aria="navLabel" class="panel nav"><a href="#apps" data-i18n="appsTitle">Aplicativos</a><a href="#patches" data-i18n="patchesTitle">Patches</a><a href="#settings">Configurações</a><a href="#signing">Assinatura</a><a href="#build" data-i18n="buildTitle">Compilação</a></nav>
+<section id="apps" class="panel"><h2 data-i18n="appsTitle">Aplicativos</h2><p data-i18n="appsHelp">Expanda cada aplicativo para editar suas fontes e opções. As alterações só vão ao repositório quando você salvar.</p><div class="actions"><button id="load" data-i18n="loadFiles">Carregar arquivos do repositório</button><button id="add-app" class="secondary" data-i18n="addApp">Adicionar aplicativo</button></div><div id="apps-list" aria-live="polite"><p data-i18n="connectAndLoad">Conecte-se e carregue os arquivos.</p></div></section>
+<section id="patches" class="panel"><h2 data-i18n="patchesTitle">Patches</h2><p data-i18n="patchesHelp">Os patches são agrupados por repositório e aplicativo. Cada caixa indica se o patch está habilitado.</p><div class="actions"><button id="refresh-patches" class="secondary" data-i18n="refreshPatches">Atualizar patches dos repositórios configurados</button><button id="save-patches" data-i18n="savePatches">Salvar patches.json</button></div><div id="patches-list"></div></section>
+<section id="settings" class="panel"><h2 data-i18n="settingsTitle">Configurações gerais</h2><div id="general-settings"></div><details><summary data-i18n="advancedJson">Configuração JSON avançada</summary><p data-i18n="jsonHelp">Editor completo do config.json. Preserve os campos que não conhece.</p><label for="config-json" data-i18n="jsonLabel">Conteúdo de config.json</label><textarea id="config-json" rows="18" spellcheck="false"></textarea><button id="apply-json" class="secondary" data-i18n="applyJson">Aplicar JSON ao formulário</button></details><div class="actions"><button id="save-config" data-i18n="saveConfig">Salvar config.json</button></div></section>
+<section id="signing" class="panel"><h2 data-i18n="signingTitle">Assinatura Android</h2><p data-i18n="signingHelp">Selecione seu arquivo keystore PKCS12 ou JKS. O navegador o codifica e o envia criptografado diretamente para os GitHub Actions Secrets usando a chave pública do GitHub. O arquivo e as senhas não são gravados no repositório.</p><label for="keystore" data-i18n="keystoreLabel">Arquivo keystore</label><input id="keystore" type="file">
+<label for="keystore-password" data-i18n="keystorePassword">Senha do keystore</label><input id="keystore-password" type="password" autocomplete="new-password">
+<label for="key-alias" data-i18n="keyAlias">Alias da chave (opcional)</label><input id="key-alias" autocomplete="off">
+<label for="key-password" data-i18n="keyPassword">Senha da chave (se diferente; opcional)</label><input id="key-password" type="password" autocomplete="new-password">
+<button id="save-signing" data-i18n="saveSigning">Enviar credenciais de assinatura com criptografia</button><p id="signing-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<p><strong data-i18n="security">Segurança:</strong> nunca cole o conteúdo do keystore em campos de texto, issues ou commits. Guarde uma cópia de segurança offline.</p></section>
+<section id="build" class="panel"><h2 data-i18n="buildTitle">Compilação</h2><p data-i18n="buildHelp">Executa o workflow existente do projeto. A compilação utiliza os segredos de assinatura configurados no GitHub.</p>
+<label for="build-apps" data-i18n="buildAppsLabel">Aplicativos (nomes separados por vírgula; vazio significa todos)</label><input id="build-apps" placeholder="youtube, ytmusic">
 <label class="check"><input id="force" type="checkbox"> Forçar recompilação mesmo que já exista uma versão atual</label>
-<button id="run-build">Iniciar compilação</button><p id="build-status" role="status" aria-live="polite"></p>
-<a href="https://github.com/optimatrix0/AutoMorpheBuilder/actions">Acompanhar execuções no GitHub Actions</a></section>
+<button id="run-build" data-i18n="runBuild">Iniciar compilação</button><p id="build-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<a href="https://github.com/optimatrix0/AutoMorpheBuilder/actions" data-i18n="actionsLink">Acompanhar execuções no GitHub Actions</a></section>
 </main>
-<footer><p>AutoMorpheBuilder • Interface estática, sem servidor próprio. Código-fonte nesta pasta.</p></footer>
+<footer><p data-i18n="footer">AutoMorpheBuilder • Interface estática, sem servidor próprio. Código-fonte nesta pasta.</p></footer>
 </body></html>
