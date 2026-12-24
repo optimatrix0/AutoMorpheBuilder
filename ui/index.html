@@ -1,38 +1,169 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark"><title>AutoMorpheBuilder — Painel acessível</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14243a">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Painel pessoal acessível para configurar e compilar aplicativos Android com Morphe.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
+<title>AutoMorpheBuilder</title>
+<script src="access.js" defer></script>
 <script src="i18n.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="skip">Pular para o conteúdo principal</a>
-<header><h1>AutoMorpheBuilder</h1><p data-i18n="subtitle">Painel de configuração e compilação — interface acessível</p><div class="language-picker"><label for="language" data-i18n="languageLabel">Idioma da interface</label><select id="language" name="language" autocomplete="off"><option value="pt-BR">Português (Brasil)</option><option value="en">English</option></select></div></header>
-<main id="main" tabindex="-1">
-<section aria-labelledby="connection-title" class="panel">
-<h2 id="connection-title" data-i18n="connectionTitle">Conexão com o GitHub</h2>
-<p data-i18n="connectionHelp">Informe um token pessoal de acesso fino com permissões Contents, Actions e Secrets para este repositório. O token fica somente na memória desta página e não é salvo.</p>
-<label for="token" data-i18n="tokenLabel">Token do GitHub</label><input id="token" type="password" autocomplete="off" spellcheck="false">
-<div class="actions"><button id="connect" data-i18n="connect">Conectar</button><button id="disconnect" class="secondary" data-i18n="disconnect">Desconectar</button></div>
-<p id="connection-status" role="status" aria-live="polite" aria-atomic="true" data-i18n="disconnected">Desconectado.</p>
+<a class="skip-link" href="#main" data-i18n="skip">Pular para o conteúdo principal</a>
+<section id="access-gate" class="gate" aria-labelledby="gate-title">
+  <div class="gate-card">
+    <h1 id="gate-title">AutoMorpheBuilder</h1>
+    <p data-i18n="gateIntro">Área pessoal. Informe a senha para abrir o painel.</p>
+    <form id="access-form">
+      <label for="access-password" data-i18n="gatePassword">Senha de acesso</label>
+      <input id="access-password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit" data-i18n="gateEnter">Entrar</button>
+      <p id="access-status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </form>
+    <p class="security-note" data-i18n="gateWarning">Esta tela evita acesso casual, mas não protege os arquivos publicados: a senha fica verificável no código público do site.</p>
+  </div>
 </section>
-<nav aria-label="Seções do painel" data-i18n-aria="navLabel" class="panel nav"><a href="#apps" data-i18n="appsTitle">Aplicativos</a><a href="#patches" data-i18n="patchesTitle">Patches</a><a href="#settings" data-i18n="settingsTitle">Configurações</a><a href="#signing" data-i18n="signingTitle">Assinatura</a><a href="#build" data-i18n="buildTitle">Compilação</a></nav>
-<section id="apps" class="panel"><h2 data-i18n="appsTitle">Aplicativos</h2><p data-i18n="appsHelp">Expanda cada aplicativo para editar suas fontes e opções. As alterações só vão ao repositório quando você salvar.</p><div class="actions"><button id="load" data-i18n="loadFiles">Carregar arquivos do repositório</button><button id="add-app" class="secondary" data-i18n="addApp">Adicionar aplicativo</button></div><div id="apps-list"><p data-i18n="connectAndLoad">Conecte-se e carregue os arquivos.</p></div></section>
-<section id="patches" class="panel"><h2 data-i18n="patchesTitle">Patches</h2><p data-i18n="patchesHelp">Os patches são agrupados por repositório e aplicativo. Cada caixa indica se o patch está habilitado.</p><div class="actions"><button id="refresh-patches" class="secondary" data-i18n="refreshPatches">Atualizar patches dos repositórios configurados</button><button id="save-patches" data-i18n="savePatches">Salvar patches.json</button></div><div id="patches-list"></div></section>
-<section id="settings" class="panel"><h2 data-i18n="settingsTitle">Configurações gerais</h2><div id="general-settings"></div><details><summary data-i18n="advancedJson">Configuração JSON avançada</summary><p data-i18n="jsonHelp">Editor completo do config.json. Preserve os campos que não conhece.</p><label for="config-json" data-i18n="jsonLabel">Conteúdo de config.json</label><textarea id="config-json" rows="18" spellcheck="false"></textarea><button id="apply-json" class="secondary" data-i18n="applyJson">Aplicar JSON ao formulário</button></details><div class="actions"><button id="save-config" data-i18n="saveConfig">Salvar config.json</button></div></section>
-<section id="signing" class="panel"><h2 data-i18n="signingTitle">Assinatura Android</h2><p data-i18n="signingHelp">Selecione seu arquivo keystore PKCS12 ou JKS. O navegador o codifica e o envia criptografado diretamente para os GitHub Actions Secrets usando a chave pública do GitHub. O arquivo e as senhas não são gravados no repositório.</p><label for="keystore" data-i18n="keystoreLabel">Arquivo keystore</label><input id="keystore" type="file">
-<label for="keystore-password" data-i18n="keystorePassword">Senha do keystore</label><input id="keystore-password" type="password" autocomplete="new-password">
-<label for="key-alias" data-i18n="keyAlias">Alias da chave (opcional)</label><input id="key-alias" autocomplete="off">
-<label for="key-password" data-i18n="keyPassword">Senha da chave (se diferente; opcional)</label><input id="key-password" type="password" autocomplete="new-password">
-<button id="save-signing" data-i18n="saveSigning">Enviar credenciais de assinatura com criptografia</button><p id="signing-status" role="status" aria-live="polite" aria-atomic="true"></p>
-<p><strong data-i18n="security">Segurança:</strong> nunca cole o conteúdo do keystore em campos de texto, issues ou commits. Guarde uma cópia de segurança offline.</p></section>
-<section id="build" class="panel"><h2 data-i18n="buildTitle">Compilação</h2><p data-i18n="buildHelp">Executa o workflow existente do projeto. A compilação utiliza os segredos de assinatura configurados no GitHub.</p>
-<label for="build-apps" data-i18n="buildAppsLabel">Aplicativos (nomes separados por vírgula; vazio significa todos)</label><input id="build-apps" placeholder="youtube, ytmusic" aria-describedby="build-apps-help"><span id="build-apps-help" class="muted" data-i18n="buildAppsHelp">Use os identificadores definidos na configuração. Deixe vazio para compilar todos.</span>
-<label class="check"><input id="force" type="checkbox"> <span data-i18n="forceBuild">Forçar recompilação mesmo que já exista uma versão atual</span></label>
-<button id="run-build" data-i18n="runBuild">Iniciar compilação</button><p id="build-status" role="status" aria-live="polite" aria-atomic="true"></p>
-<a href="https://github.com/optimatrix0/AutoMorpheBuilder/actions" data-i18n="actionsLink">Acompanhar execuções no GitHub Actions</a></section>
+<div id="app-shell" hidden>
+<header class="site-header">
+  <div class="brand">
+    <p class="eyebrow">MORPHE · ANDROID</p>
+    <h1>AutoMorpheBuilder</h1>
+    <p data-i18n="subtitle">Painel pessoal para configurar e compilar aplicativos Android.</p>
+  </div>
+  <div class="header-tools">
+    <label for="language" data-i18n="languageLabel">Idioma</label>
+    <select id="language" name="language">
+      <option value="pt-BR">Português (Brasil)</option>
+      <option value="en">English</option>
+    </select>
+    <button id="install-app" class="button-secondary" type="button" hidden data-i18n="installApp">Instalar aplicativo</button>
+  </div>
+</header>
+<nav class="main-nav" aria-label="Navegação principal" data-i18n-aria="navLabel">
+  <a href="#home" data-i18n="navHome">Início</a>
+  <a href="#configuration" data-i18n="navConfig">Configuração</a>
+  <a href="#signing" data-i18n="navSigning">Assinatura</a>
+  <a href="#build" data-i18n="navBuild">Compilação</a>
+  <a href="#about" data-i18n="navAbout">Sobre</a>
+</nav>
+<main id="main" tabindex="-1">
+<section id="home" class="panel" aria-labelledby="home-title">
+  <p class="eyebrow" data-i18n="homeEyebrow">PAINEL DE CONTROLE</p>
+  <h2 id="home-title" data-i18n="homeTitle">Início</h2>
+  <p data-i18n="homeIntro">Gerencie as configurações, selecione patches e acompanhe compilações em um só lugar.</p>
+  <div class="home-actions">
+    <a class="action-link" href="#configuration" data-i18n="goConfig">Abrir configuração</a>
+    <a class="action-link" href="#build" data-i18n="goBuild">Ir para compilação</a>
+  </div>
+  <section class="connection-box" aria-labelledby="connection-title">
+    <h3 id="connection-title" data-i18n="connectionTitle">Conexão com o GitHub</h3>
+    <p id="connection-help" data-i18n="connectionHelp">Use um token pessoal de acesso fino com permissões de Contents, Actions e Secrets neste repositório. O token permanece apenas na memória desta página.</p>
+    <label for="token" data-i18n="tokenLabel">Token pessoal do GitHub</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" aria-describedby="connection-help">
+    <div class="button-row">
+      <button id="connect" type="button" data-i18n="connect">Conectar</button>
+      <button id="disconnect" class="button-secondary" type="button" data-i18n="disconnect">Desconectar</button>
+      <button id="load" class="button-secondary" type="button" data-i18n="loadFiles">Carregar arquivos</button>
+    </div>
+    <p id="connection-status" class="status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" data-i18n="disconnected">Desconectado.</p>
+  </section>
+</section>
+<section id="configuration" class="panel" aria-labelledby="configuration-title">
+  <p class="eyebrow" data-i18n="configEyebrow">PREFERÊNCIAS E PATCHES</p>
+  <h2 id="configuration-title" data-i18n="navConfig">Configuração</h2>
+  <p data-i18n="configIntro">Carregue os arquivos do repositório antes de editar. As mudanças só serão enviadas quando você salvar.</p>
+  <section aria-labelledby="apps-title">
+    <h3 id="apps-title" data-i18n="appsTitle">Aplicativos</h3>
+    <p data-i18n="appsHelp">Edite as fontes e opções de cada aplicativo. Os campos avançados preservam as opções específicas do projeto.</p>
+    <div class="button-row"><button id="add-app" class="button-secondary" type="button" data-i18n="addApp">Adicionar aplicativo</button></div>
+    <div id="apps-list" aria-live="off"><p data-i18n="connectAndLoad">Conecte-se e carregue os arquivos.</p></div>
+  </section>
+  <hr>
+  <section aria-labelledby="patches-title">
+    <h3 id="patches-title" data-i18n="patchesTitle">Patches</h3>
+    <p data-i18n="patchesHelp">Os patches são agrupados por repositório e aplicativo. Cada caixa indica se o patch está habilitado.</p>
+    <div class="button-row">
+      <button id="refresh-patches" class="button-secondary" type="button" data-i18n="refreshPatches">Atualizar patches</button>
+      <button id="save-patches" type="button" data-i18n="savePatches">Salvar patches</button>
+    </div>
+    <div id="patches-list"><p data-i18n="loadFirst">Carregue os arquivos para visualizar os patches.</p></div>
+  </section>
+  <hr>
+  <section aria-labelledby="general-title">
+    <h3 id="general-title" data-i18n="generalTitle">Configurações gerais</h3>
+    <div id="general-settings"></div>
+    <details class="advanced">
+      <summary data-i18n="advancedJson">Editor JSON avançado</summary>
+      <p data-i18n="jsonHelp">Use este editor apenas se precisar alterar campos que não aparecem nos controles simples.</p>
+      <label for="config-json" data-i18n="jsonLabel">Conteúdo de config.json</label>
+      <textarea id="config-json" rows="16" spellcheck="false" autocapitalize="off"></textarea>
+      <button id="apply-json" class="button-secondary" type="button" data-i18n="applyJson">Aplicar JSON ao formulário</button>
+    </details>
+    <div class="button-row"><button id="save-config" type="button" data-i18n="saveConfig">Salvar configuração</button></div>
+  </section>
+</section>
+<section id="signing" class="panel" aria-labelledby="signing-title">
+  <p class="eyebrow" data-i18n="signingEyebrow">CREDENCIAIS ANDROID</p>
+  <h2 id="signing-title" data-i18n="navSigning">Assinatura</h2>
+  <p data-i18n="signingHelp">Envie um keystore PKCS12 ou JKS diretamente para os segredos do GitHub Actions. O navegador cifra os valores usando a chave pública do GitHub.</p>
+  <p class="security-note" data-i18n="signingWarning">Faça isso somente em um dispositivo confiável. Nunca envie seu keystore para issues, commits ou serviços de terceiros.</p>
+  <label for="keystore" data-i18n="keystoreLabel">Arquivo keystore</label><input id="keystore" type="file" accept=".jks,.keystore,.p12,.pfx">
+  <label for="keystore-password" data-i18n="keystorePassword">Senha do keystore</label><input id="keystore-password" type="password" autocomplete="new-password">
+  <label for="key-alias" data-i18n="keyAlias">Alias da chave (opcional)</label><input id="key-alias" autocomplete="off">
+  <label for="key-password" data-i18n="keyPassword">Senha da chave, se diferente (opcional)</label><input id="key-password" type="password" autocomplete="new-password">
+  <button id="save-signing" type="button" data-i18n="saveSigning">Enviar credenciais criptografadas</button>
+  <p id="signing-status" class="status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+</section>
+<section id="build" class="panel" aria-labelledby="build-title">
+  <p class="eyebrow" data-i18n="buildEyebrow">GITHUB ACTIONS</p>
+  <h2 id="build-title" data-i18n="navBuild">Compilação</h2>
+  <p data-i18n="buildHelp">Inicie o workflow existente do projeto. Acompanhe o resultado pelo histórico do GitHub Actions.</p>
+  <label for="build-apps" data-i18n="buildAppsLabel">Aplicativos (identificadores separados por vírgula; vazio significa todos)</label>
+  <input id="build-apps" placeholder="youtube, ytmusic" aria-describedby="build-apps-help">
+  <p id="build-apps-help" class="help-text" data-i18n="buildAppsHelp">Use os identificadores definidos na configuração. Deixe vazio para compilar todos.</p>
+  <label class="checkbox-line" for="force"><input id="force" type="checkbox"><span data-i18n="forceBuild">Forçar compilação mesmo se já existir uma versão atual</span></label>
+  <button id="run-build" type="button" data-i18n="runBuild">Iniciar compilação</button>
+  <p id="build-status" class="status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+  <p><a href="https://github.com/optimatrix0/AutoMorpheBuilder/actions" data-i18n="actionsLink">Abrir histórico de execuções do GitHub Actions</a></p>
+</section>
+<section id="about" class="panel" aria-labelledby="about-title">
+  <p class="eyebrow">AUTOMORPHEBUILDER</p>
+  <h2 id="about-title" data-i18n="navAbout">Sobre</h2>
+  <p data-i18n="aboutIntro">Uma interface pessoal para controlar a automação de compilação do AutoMorpheBuilder.</p>
+  <h3 data-i18n="aboutAccessTitle">Acessibilidade</h3>
+  <ul>
+    <li data-i18n="aboutAccess1">Estrutura semântica, títulos hierárquicos e link para pular ao conteúdo.</li>
+    <li data-i18n="aboutAccess2">Campos associados a rótulos, foco visível e controles com áreas de toque amplas.</li>
+    <li data-i18n="aboutAccess3">Mensagens de estado anunciadas por regiões de status, sem atualizações excessivas.</li>
+    <li data-i18n="aboutAccess4">Navegação por teclado, suporte a redução de movimento e layout responsivo.</li>
+  </ul>
+  <h3 data-i18n="aboutPwaTitle">Aplicativo instalável</h3>
+  <p data-i18n="aboutPwaText">Você pode instalar este site pelo navegador compatível. A interface básica pode abrir offline; operações do GitHub exigem conexão.</p>
+  <h3 data-i18n="aboutSecurityTitle">Privacidade e segurança</h3>
+  <p data-i18n="aboutSecurityText">O token é mantido somente na memória da página. O cache offline não armazena credenciais nem respostas da API. A senha de entrada é apenas uma barreira visual, não uma autenticação segura.</p>
+  <p><a href="https://github.com/optimatrix0/AutoMorpheBuilder" data-i18n="sourceLink">Ver código-fonte no GitHub</a></p>
+</section>
 </main>
-<footer><p data-i18n="footer">AutoMorpheBuilder • Interface estática, sem servidor próprio. Código-fonte nesta pasta.</p></footer>
-</body></html>
+<footer><p data-i18n="footer">AutoMorpheBuilder · Interface pessoal hospedada no GitHub Pages.</p></footer>
+</div>
+<dialog id="add-app-dialog" aria-labelledby="add-app-title">
+  <form method="dialog" id="add-app-form">
+    <h2 id="add-app-title" data-i18n="addAppTitle">Adicionar aplicativo</h2>
+    <label for="new-app-id" data-i18n="newAppId">Identificador do pacote Android</label>
+    <input id="new-app-id" name="package" placeholder="com.exemplo.app" required pattern="[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)+">
+    <p class="help-text" data-i18n="newAppHelp">Exemplo: com.exemplo.app. O identificador precisa ser único.</p>
+    <div class="button-row">
+      <button id="confirm-add-app" value="add" type="submit" data-i18n="addApp">Adicionar aplicativo</button>
+      <button class="button-secondary" value="cancel" type="submit" data-i18n="cancel">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
