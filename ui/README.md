@@ -14,13 +14,13 @@ Esta é uma interface estática, hospedada pelo GitHub Pages na pasta `ui/`. Ela
 Crie um Fine-grained Personal Access Token limitado a este repositório, com:
 - Contents: Read and write
 - Actions: Read and write
-- Environments: Read and write (para criar o ambiente `signing` e gravar os segredos)
+- Actions: Read and write (para gravar os segredos e iniciar workflows)
 
 O token é mantido apenas na memória da página e descartado ao desconectar ou fechar/atualizar a página. Não o salve no navegador nem o compartilhe.
 
 ## Assinatura
 
-O painel envia o arquivo selecionado e as senhas diretamente para os segredos do ambiente `signing`. O valor é criptografado no navegador com a chave pública retornada pelo GitHub e o esquema sealed-box do libsodium antes do envio. O arquivo e as senhas não são enviados para commits, não ficam em `localStorage` e os campos são limpos após o envio.
+O painel envia o arquivo selecionado e as senhas diretamente para os segredos do repositório (o job de compilação já usa o ambiente `signing` e consegue ler esses segredos). O valor é criptografado no navegador com a chave pública retornada pelo GitHub e o esquema sealed-box do libsodium antes do envio. O arquivo e as senhas não são enviados para commits, não ficam em `localStorage` e os campos são limpos após o envio.
 
 O carregamento de libsodium é feito sob demanda por CDN. A primeira utilização da seção de assinatura exige conexão com a internet.
 
@@ -30,7 +30,7 @@ Segredos esperados pelo workflow:
 - `KEY_ALIAS` (opcional)
 - `KEY_PASSWORD` (opcional)
 
-O workflow de compilação já utiliza o ambiente `signing`.
+O workflow de compilação já utiliza o ambiente `signing`. Se já existirem segredos de mesmo nome no ambiente, eles têm precedência sobre os segredos do repositório.
 
 ## Publicação
 
