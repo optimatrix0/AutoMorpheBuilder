@@ -1,0 +1,16 @@
+{
+  "id": "/AutoMorpheBuilder/",
+  "name": "AutoMorpheBuilder",
+  "short_name": "Morphe Builder",
+  "description": "Painel pessoal acessível para configurar e compilar aplicativos Android.",
+  "lang": "pt-BR",
+  "start_url": "/AutoMorpheBuilder/",
+  "scope": "/AutoMorpheBuilder/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#14243a",
+  "background_color": "#f3f6fa",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
