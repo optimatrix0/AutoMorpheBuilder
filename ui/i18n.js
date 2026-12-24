@@ -41,25 +41,26 @@
   let activeLanguage = 'pt-BR';
   let translating = false;
   function translateTree(root) {
-    if (activeLanguage === 'pt-BR') return;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     translating = true;
     for (const node of nodes) {
-      if (!originals.has(node) || (lastRendered.has(node) && node.data !== lastRendered.get(node))) originals.set(node, node.data);
+      if (!originals.has(node) || (lastRendered.has(node) && node.data !== lastRendered.get(node))) {
+        originals.set(node, node.data);
+      }
       const original = originals.get(node);
       const key = original.trim();
-      if (activeLanguage === 'en' && translations[key]) {
-        const leading = original.match(/^\\s*/)?.[0] || '';
-        const trailing = original.match(/\\s*$/)?.[0] || '';
-        node.data = leading + translations[key] + trailing;
-      } else node.data = original;
-      lastRendered.set(node, node.data);
+      const output = activeLanguage === 'en' && translations[key] ? translations[key] : original;
+      if (node.data !== output) node.data = output;
+      lastRendered.set(node, output);
     }
     for (const el of root.querySelectorAll ? root.querySelectorAll('[data-i18n-aria]') : []) {
       const key = el.getAttribute('data-i18n-aria');
-      if (key === 'navLabel') el.setAttribute('aria-label', translations.navLabel);
+      if (key === 'navLabel') {
+        const label = activeLanguage === 'en' ? translations.navLabel : 'Seções do painel';
+        if (el.getAttribute('aria-label') !== label) el.setAttribute('aria-label', label);
+      }
     }
     translating = false;
   }
